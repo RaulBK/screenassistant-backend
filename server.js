@@ -50,7 +50,7 @@ app.get('/api/elevenlabs/signed-url', async (req, res) => {
 
   try {
     const r = await fetch(
-      `https://api.elevenlabs.io/v1/convai/conversation/get_signed_url?agent_id=${agentId}`,
+	`https://api.eu.elevenlabs.io/v1/convai/conversation/get_signed_url?agent_id=${agentId}`,
       { headers: { 'xi-api-key': apiKey } }
     );
 
