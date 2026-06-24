@@ -27,6 +27,16 @@ app.use(express.json({ limit: '10mb' })); // screenshots can be large
 // ─── HEALTH CHECK ─────────────────────────────────────────────────────────────
 app.get('/health', (_, res) => res.json({ ok: true }));
 
+app.get('/debug', (_, res) => {
+  res.json({
+    frontend_url: process.env.FRONTEND_URL,
+    agent_id: process.env.ELEVENLABS_AGENT_ID ? 'set' : 'missing',
+    eleven_key: process.env.ELEVENLABS_API_KEY ? 'set' : 'missing',
+    anthropic_key: process.env.ANTHROPIC_API_KEY ? 'set' : 'missing',
+  });
+});
+
+
 // ─── ELEVENLABS: get signed URL ───────────────────────────────────────────────
 // Frontend calls this to open a WebSocket without exposing Agent ID or API key
 app.get('/api/elevenlabs/signed-url', async (req, res) => {
