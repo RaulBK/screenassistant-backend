@@ -30,7 +30,8 @@ app.get('/health', (_, res) => res.json({ ok: true }));
 app.get('/debug', (_, res) => {
   res.json({
     frontend_url: process.env.FRONTEND_URL,
-    agent_id: process.env.ELEVENLABS_AGENT_ID ? 'set' : 'missing',
+    agent_id_raw: process.env.ELEVENLABS_AGENT_ID,
+    agent_id_length: process.env.ELEVENLABS_AGENT_ID?.length,
     eleven_key: process.env.ELEVENLABS_API_KEY ? 'set' : 'missing',
     anthropic_key: process.env.ANTHROPIC_API_KEY ? 'set' : 'missing',
   });
